@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+<h1>Start a discussion</h1>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form action="/submit" method="post" class="stacked-form">
+  <label>Community
+    <select name="community" required>
+      <option value="" disabled <%= !values.community ? 'selected' : '' %>>Choose a community...</option>
+      <% for (const c of communities) { %>
+        <option value="<%= c.name %>" <%= values.community === c.name ? 'selected' : '' %>>g/<%= c.name %> — <%= c.title %></option>
+      <% } %>
+    </select>
+  </label>
+  <label>Title
+    <input type="text" name="title" maxlength="300" required value="<%= values.title || '' %>" placeholder="Say it plainly. Good titles start good gist.">
+  </label>
+  <label>Text
+    <textarea name="body" rows="8" placeholder="Give the full gist... (optional if you add a link)"><%= values.body || '' %></textarea>
+  </label>
+  <label>Link (optional)
+    <input type="url" name="link_url" value="<%= values.link_url || '' %>" placeholder="https://...">
+  </label>
+  <button type="submit" class="btn btn-primary">Post discussion</button>
+</form>
+<%- include('partials/foot') %>

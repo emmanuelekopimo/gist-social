@@ -1,0 +1,10 @@
+<%
+  const windows = [['24h','24 hours'],['72h','72 hours'],['7d','1 week'],['30d','1 month'],['1y','1 year'],['all','All time']];
+%>
+<nav class="sortbar">
+  <a href="<%= basePath %>" class="<%= sort === 'recent' ? 'active' : '' %>">Recent</a>
+  <span class="sortbar-label">Top:</span>
+  <% for (const [key, label] of windows) { %>
+    <a href="<%= basePath %>?sort=top&t=<%= key %>" class="<%= sort === 'top' && window === key ? 'active' : '' %>"><%= label %></a>
+  <% } %>
+</nav>

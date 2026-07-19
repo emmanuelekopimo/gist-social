@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<h1>Explore</h1>
+<form action="/search" method="get" class="search-form">
+  <input type="search" name="q" placeholder="Search discussions..." value="<%= query.q || '' %>">
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+<% for (const [category, comms] of categories) { %>
+  <section class="explore-category">
+    <h2><%= category %></h2>
+    <div class="chip-row">
+      <% for (const c of comms) { %>
+        <a class="chip" href="/g/<%= c.name %>">g/<%= c.name %> <span class="muted">(<%= c.post_count %>)</span></a>
+      <% } %>
+    </div>
+  </section>
+<% } %>
+<%- include('partials/foot') %>

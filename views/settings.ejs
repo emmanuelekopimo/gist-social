@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<h1>Settings</h1>
+<% if (message) { %><div class="flash"><%= message %></div><% } %>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+
+<section class="settings-section">
+  <h2>Profile</h2>
+  <form action="/settings/about" method="post" class="stacked-form">
+    <label>About you
+      <textarea name="about" rows="4" maxlength="500" placeholder="Tell the community about yourself..."><%= user.about %></textarea>
+    </label>
+    <button type="submit" class="btn btn-primary">Save profile</button>
+  </form>
+</section>
+
+<section class="settings-section">
+  <h2>Change password</h2>
+  <form action="/settings/password" method="post" class="stacked-form">
+    <label>Current password
+      <input type="password" name="current_password" required>
+    </label>
+    <label>New password
+      <input type="password" name="new_password" required minlength="8">
+    </label>
+    <button type="submit" class="btn btn-primary">Change password</button>
+  </form>
+</section>
+<%- include('partials/foot') %>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle ? pageTitle + ' — Gist' : 'Gist — Discussion Forum' %></title>
+  <meta name="description" content="Gist — discussion forum. Talk your talk, explore internet culture and ideas.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235b4fe0'/><text x='16' y='23' font-size='20' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='white'>g</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/"><span class="logo-mark">g</span><span class="logo-name">Gist</span></a>
+    <nav class="main-nav">
+      <a href="/communities" class="<%= currentPath.startsWith('/communities') || currentPath.startsWith('/g/') ? 'active' : '' %>">Communities</a>
+      <a href="/explore" class="<%= currentPath.startsWith('/explore') ? 'active' : '' %>">Explore</a>
+      <a href="/submit" class="btn btn-primary btn-post">+ Post</a>
+    </nav>
+    <div class="user-nav">
+      <% if (user) { %>
+        <a href="/notifications" class="bell" title="Notifications">
+          &#128276;<% if (unreadCount > 0) { %><span class="badge"><%= unreadCount %></span><% } %>
+        </a>
+        <a href="/u/<%= user.username %>" class="username">u/<%= user.username %></a>
+        <a href="/settings" title="Settings">&#9881;</a>
+        <form action="/auth/logout" method="post" class="inline-form">
+          <button type="submit" class="linklike">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/login">Login</a>
+        <a href="/auth/register" class="btn btn-outline">Sign up</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+<main class="wrap">

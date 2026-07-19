@@ -1,0 +1,34 @@
+<%- include('partials/head') %>
+<% if (page === 'privacy') { %>
+  <article class="static-page">
+    <h1>Privacy Policy</h1>
+    <p class="muted small">Last updated: July 2026</p>
+    <h2>What we collect</h2>
+    <p>Gist stores the account details you give us (username and a securely hashed password), the content you post, your community memberships, votes, subscriptions and reports. We do not collect your real name, phone number or location.</p>
+    <h2>How we use it</h2>
+    <p>Your data is used only to run the forum: showing your posts, delivering notifications and keeping order through moderation. We do not sell your data and we do not run third-party ad trackers.</p>
+    <h2>Cookies</h2>
+    <p>We use a single session cookie to keep you logged in. That's it.</p>
+    <h2>Deletion</h2>
+    <p>Contact us any time to delete your account and its associated data.</p>
+  </article>
+<% } else { %>
+  <article class="static-page">
+    <h1>Terms of Service</h1>
+    <p class="muted small">Last updated: July 2026</p>
+    <h2>The short version</h2>
+    <p>Talk your talk, but keep it human. By using Gist you agree to the rules below.</p>
+    <h2>Your conduct</h2>
+    <ul>
+      <li>No harassment, hate speech or threats.</li>
+      <li>No spam, scams or misleading content presented as fact.</li>
+      <li>No sharing anyone's private information.</li>
+      <li>Report rule-breaking content instead of escalating it.</li>
+    </ul>
+    <h2>Your content</h2>
+    <p>You own what you post. By posting, you give Gist a licence to display it on the platform. Moderators may remove content that breaks these rules.</p>
+    <h2>Accounts</h2>
+    <p>You are responsible for what happens on your account. Repeated or serious violations can lead to suspension.</p>
+  </article>
+<% } %>
+<%- include('partials/foot') %>

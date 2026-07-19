@@ -1,0 +1,26 @@
+<% if (posts.length === 0) { %>
+  <div class="empty">No discussions here yet. Be the first to start the gist.</div>
+<% } %>
+<div class="post-list">
+  <% for (const p of posts) { %>
+    <article class="post-row">
+      <div class="vote-col" data-type="post" data-id="<%= p.id %>">
+        <button class="vote up <%= p.userVote === 1 ? 'voted' : '' %>" aria-label="Upvote">&#9650;</button>
+        <span class="score"><%= p.score > 0 ? '+' + p.score : p.score %></span>
+        <button class="vote down <%= p.userVote === -1 ? 'voted' : '' %>" aria-label="Downvote">&#9660;</button>
+      </div>
+      <div class="post-main">
+        <h2 class="post-title"><a href="/post/<%= p.id %>"><%= p.title %></a>
+          <% if (p.link_url) { %><a class="ext" href="<%= p.link_url %>" rel="nofollow noopener" target="_blank">(<%= new URL(p.link_url).hostname %>)</a><% } %>
+        </h2>
+        <div class="post-meta">
+          <a class="community-tag" href="/g/<%= p.community %>">g/<%= p.community %></a>
+          <span class="avatar" aria-hidden="true"><%= p.author[0].toUpperCase() %></span>
+          <a href="/u/<%= p.author %>">u/<%= p.author %></a>
+          <span>&middot; <%= timeAgo(p.created_at) %></span>
+          <a class="replies-link" href="/post/<%= p.id %>"><%= p.reply_count %> <%= p.reply_count === 1 ? 'reply' : 'replies' %></a>
+        </div>
+      </div>
+    </article>
+  <% } %>
+</div>

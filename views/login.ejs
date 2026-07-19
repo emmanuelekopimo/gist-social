@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<div class="auth-card">
+  <h1>Login</h1>
+  <% if (error) { %><div class="flash error"><%= error %></div><% } %>
+  <form action="/auth/login" method="post" class="stacked-form">
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>Username
+      <input type="text" name="username" required autofocus value="<%= values.username || '' %>">
+    </label>
+    <label>Password
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+  <p class="muted">New here? <a href="/auth/register">Create an account</a>.</p>
+  <p class="muted small">Try the demo account: <code>demo</code> / <code>gist1234</code></p>
+</div>
+<%- include('partials/foot') %>

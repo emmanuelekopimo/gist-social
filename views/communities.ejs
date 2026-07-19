@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+<h1>Communities</h1>
+<p class="muted">Find your people. Every community is a corner of the internet worth arguing in.</p>
+<div class="community-list">
+  <% for (const c of communities) { %>
+    <div class="community-row">
+      <div>
+        <a class="community-name" href="/g/<%= c.name %>">g/<%= c.name %></a>
+        <div class="muted small"><%= c.description %></div>
+        <div class="muted small"><%= c.members %> <%= c.members === 1 ? 'member' : 'members' %> &middot; <%= c.post_count %> <%= c.post_count === 1 ? 'discussion' : 'discussions' %></div>
+      </div>
+      <div>
+        <% if (user) { %>
+          <% if (c.joined) { %>
+            <form action="/g/<%= c.name %>/leave" method="post" class="inline-form">
+              <button type="submit" class="btn btn-outline btn-sm">Leave</button>
+            </form>
+          <% } else { %>
+            <form action="/g/<%= c.name %>/join" method="post" class="inline-form">
+              <button type="submit" class="btn btn-primary btn-sm">Join</button>
+            </form>
+          <% } %>
+        <% } else { %>
+          <a class="btn btn-primary btn-sm" href="/auth/login?next=/communities">Join</a>
+        <% } %>
+      </div>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

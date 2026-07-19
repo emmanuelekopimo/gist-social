@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<div class="profile-header">
+  <span class="avatar big" aria-hidden="true"><%= person.username[0].toUpperCase() %></span>
+  <div>
+    <h1>u/<%= person.username %></h1>
+    <p class="muted small">Joined <%= timeAgo(person.created_at) %></p>
+    <% if (person.about) { %><p class="about"><%= person.about %></p><% } %>
+  </div>
+</div>
+
+<h2>Discussions (<%= posts.length %>)</h2>
+<% if (posts.length === 0) { %><p class="muted">No discussions yet.</p><% } %>
+<ul class="plain-list">
+  <% for (const p of posts) { %>
+    <li>
+      <a href="/post/<%= p.id %>"><%= p.title %></a>
+      <span class="muted small">in <a href="/g/<%= p.community %>">g/<%= p.community %></a> &middot; <%= p.score > 0 ? '+' + p.score : p.score %> &middot; <%= p.reply_count %> replies &middot; <%= timeAgo(p.created_at) %></span>
+    </li>
+  <% } %>
+</ul>
+
+<h2>Replies (<%= replies.length %>)</h2>
+<% if (replies.length === 0) { %><p class="muted">No replies yet.</p><% } %>
+<ul class="plain-list">
+  <% for (const r of replies) { %>
+    <li>
+      <span class="muted small">on <a href="/post/<%= r.post_id %>#reply-<%= r.id %>"><%= r.post_title %></a> &middot; <%= timeAgo(r.created_at) %></span>
+      <div class="reply-body"><%= r.body %></div>
+    </li>
+  <% } %>
+</ul>
+<%- include('partials/foot') %>

@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<div class="auth-card">
+  <h1>Create your account</h1>
+  <% if (error) { %><div class="flash error"><%= error %></div><% } %>
+  <form action="/auth/register" method="post" class="stacked-form">
+    <label>Username
+      <input type="text" name="username" required autofocus pattern="[A-Za-z0-9_]{3,24}" title="3–24 characters: letters, numbers, underscores" value="<%= values.username || '' %>">
+    </label>
+    <label>Password
+      <input type="password" name="password" required minlength="8">
+    </label>
+    <button type="submit" class="btn btn-primary">Sign up</button>
+  </form>
+  <p class="muted">Already have an account? <a href="/auth/login">Login</a>.</p>
+</div>
+<%- include('partials/foot') %>

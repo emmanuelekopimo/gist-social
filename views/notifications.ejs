@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<h1>Notifications</h1>
+<% if (notifications.length === 0) { %>
+  <p class="muted">Nothing yet. Subscribe to discussions to get notified about new replies.</p>
+<% } %>
+<ul class="notification-list">
+  <% for (const n of notifications) { %>
+    <li class="<%= n.is_read ? '' : 'unread' %>">
+      <a href="/u/<%= n.actor %>">u/<%= n.actor %></a> replied on
+      <a href="/post/<%= n.post_id %><%= n.reply_id ? '#reply-' + n.reply_id : '' %>"><%= n.post_title %></a>
+      <span class="muted small">&middot; <%= timeAgo(n.created_at) %></span>
+      <% if (n.reply_body) { %><div class="muted small notification-snippet"><%= n.reply_body.length > 140 ? n.reply_body.slice(0, 140) + '…' : n.reply_body %></div><% } %>
+    </li>
+  <% } %>
+</ul>
+<%- include('partials/foot') %>

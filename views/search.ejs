@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<h1>Search</h1>
+<form action="/search" method="get" class="search-form">
+  <input type="search" name="q" placeholder="Search discussions..." value="<%= q %>">
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+<% if (q) { %>
+  <p class="muted"><%= posts.length %> result<%= posts.length === 1 ? '' : 's' %> for &ldquo;<%= q %>&rdquo;</p>
+  <%- include('partials/post_list') %>
+<% } else { %>
+  <p class="muted">Type something to search the gist.</p>
+<% } %>
+<%- include('partials/foot') %>

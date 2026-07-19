@@ -1,0 +1,36 @@
+<div class="reply <%= depth > 0 ? 'nested' : '' %>" id="reply-<%= reply.id %>">
+  <div class="reply-head">
+    <span class="avatar" aria-hidden="true"><%= reply.author[0].toUpperCase() %></span>
+    <a href="/u/<%= reply.author %>">u/<%= reply.author %></a>
+    <span class="muted">&middot; <%= timeAgo(reply.created_at) %></span>
+  </div>
+  <div class="reply-body"><%= reply.body %></div>
+  <div class="reply-actions">
+    <span class="vote-inline" data-type="reply" data-id="<%= reply.id %>">
+      <button class="vote up <%= reply.userVote === 1 ? 'voted' : '' %>" aria-label="Upvote">&#9650;</button>
+      <span class="score"><%= reply.score > 0 ? '+' + reply.score : reply.score %></span>
+      <button class="vote down <%= reply.userVote === -1 ? 'voted' : '' %>" aria-label="Downvote">&#9660;</button>
+    </span>
+    <% if (user) { %>
+      <details class="inline-details">
+        <summary>Reply</summary>
+        <form action="/post/<%= post.id %>/reply" method="post" class="reply-form">
+          <input type="hidden" name="parent_id" value="<%= reply.id %>">
+          <textarea name="body" rows="3" required placeholder="Add your take..."></textarea>
+          <button type="submit" class="btn btn-primary btn-sm">Post reply</button>
+        </form>
+      </details>
+      <details class="inline-details">
+        <summary class="muted">Report</summary>
+        <form action="/report" method="post" class="reply-form">
+          <input type="hidden" name="reply_id" value="<%= reply.id %>">
+          <input type="text" name="reason" maxlength="500" placeholder="Why are you reporting this?" required>
+          <button type="submit" class="btn btn-outline btn-sm">Report to moderators</button>
+        </form>
+      </details>
+    <% } %>
+  </div>
+  <% for (const child of reply.children) { %>
+    <%- include('reply_item', { reply: child, depth: depth + 1 }) %>
+  <% } %>
+</div>

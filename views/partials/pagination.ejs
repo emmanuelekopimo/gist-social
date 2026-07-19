@@ -1,0 +1,15 @@
+<%
+  const qs = (n) => {
+    const parts = [];
+    if (sort === 'top') { parts.push('sort=top', 't=' + window); }
+    if (n > 1) parts.push('page=' + n);
+    return parts.length ? basePath + '?' + parts.join('&') : basePath;
+  };
+%>
+<% if (page > 1 || posts.length === pageSize) { %>
+<nav class="pagination">
+  <% if (page > 1) { %><a href="<%= qs(page - 1) %>">&larr; Previous</a><% } %>
+  <span class="page-num">Page <%= page %></span>
+  <% if (posts.length === pageSize) { %><a href="<%= qs(page + 1) %>">Next &rarr;</a><% } %>
+</nav>
+<% } %>

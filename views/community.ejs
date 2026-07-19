@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<section class="community-header">
+  <div>
+    <h1>g/<%= community.name %></h1>
+    <p class="muted"><%= community.description %></p>
+    <p class="muted small"><%= members %> <%= members === 1 ? 'member' : 'members' %> &middot; <%= community.category %></p>
+  </div>
+  <div>
+    <% if (user) { %>
+      <% if (joined) { %>
+        <form action="/g/<%= community.name %>/leave" method="post" class="inline-form">
+          <button type="submit" class="btn btn-outline">Leave</button>
+        </form>
+      <% } else { %>
+        <form action="/g/<%= community.name %>/join" method="post" class="inline-form">
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+      <% } %>
+    <% } else { %>
+      <a class="btn btn-primary" href="/auth/login?next=/g/<%= community.name %>">Join</a>
+    <% } %>
+    <a class="btn btn-outline" href="/submit?g=<%= community.name %>">+ Post here</a>
+  </div>
+</section>
+<%- include('partials/sortbar') %>
+<%- include('partials/post_list') %>
+<%- include('partials/pagination') %>
+<%- include('partials/foot') %>
